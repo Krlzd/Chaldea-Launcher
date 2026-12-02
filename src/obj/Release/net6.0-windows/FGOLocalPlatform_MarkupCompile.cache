@@ -1,0 +1,20 @@
+﻿FGOLocalPlatform
+
+
+winexe
+C#
+.cs
+C:\Users\Ajax\Downloads\Fate Grand Order Arcade\FGOAC-Krnel\src\obj\Release\net6.0-windows\
+
+none
+false
+TRACE;RELEASE;NET;NET6_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
+C:\Users\Ajax\Downloads\Fate Grand Order Arcade\FGOAC-Krnel\src\app.xaml
+33-640281905
+2-1277592914
+229-1669876084
+197-1828289696
+FGOLocalPlatform\Settings\audiosettingsview.xaml;FGOLocalPlatform\Events\bannersettingsview.xaml;FGOLocalPlatform\Events\eventspage.xaml;FGOLocalPlatform\Events\eventswitchesview.xaml;FGOLocalPlatform\Account\accountspage.xaml;FGOLocalPlatform\BattleDebug\battledebugpage.xaml;FGOLocalPlatform\Mods\modspage.xaml;FGOLocalPlatform\Mods\modinstallview.xaml;FGOLocalPlatform\Mods\modloopeditor.xaml;FGOLocalPlatform\Mods\modmasterview.xaml;FGOLocalPlatform\Mods\modportraitpicker.xaml;FGOLocalPlatform\Mods\modsettingsview.xaml;FGOLocalPlatform\PhotoMode\photomodepage.xaml;FGOLocalPlatform\Settings\battleeffectsview.xaml;FGOLocalPlatform\Settings\bindingssettingsview.xaml;FGOLocalPlatform\Account\communityaccountdialog.xaml;FGOLocalPlatform\Online\communityserverview.xaml;FGOLocalPlatform\Cards\cardquantitywindow.xaml;FGOLocalPlatform\Cards\cardvariantswindow.xaml;FGOLocalPlatform\Settings\controlsettingsview.xaml;FGOLocalPlatform\Settings\cursorsettingsview.xaml;FGOLocalPlatform\BattleDebug\debugsettingsview.xaml;FGOLocalPlatform\Settings\pcplaysettingsview.xaml;FGOLocalPlatform\Settings\diagnosticsview.xaml;mainwindow.xaml;FGOLocalPlatform\Cards\nameprompt.xaml;FGOLocalPlatform\Account\newaccountdialog.xaml;photocontrols.xaml;FGOLocalPlatform\Account\recoveraccountdialog.xaml;FGOLocalPlatform\Account\recoverykeydialog.xaml;FGOLocalPlatform\Settings\serversettingsview.xaml;FGOLocalPlatform\Cards\summonsettingswindow.xaml;FGOLocalPlatform\Startup\whatsnewdialog.xaml;
+
+False
+

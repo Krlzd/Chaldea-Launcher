@@ -1,0 +1,221 @@
+using System;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+
+namespace FGOLocalPlatform;
+
+internal static class ThemedMessageBox
+{
+	private static T Resource<T>(string key)
+	{
+		return (T)Application.Current.Resources[key];
+	}
+
+	public static MessageBoxResult Show(string message, string caption = ProtectedBranding.WindowTitle, MessageBoxButton buttons = MessageBoxButton.OK, MessageBoxImage image = MessageBoxImage.None, MessageBoxResult defaultResult = MessageBoxResult.None, bool foreground = false)
+	{
+		return Show(null, message, caption, buttons, image, defaultResult, foreground);
+	}
+
+	/// <summary>
+	/// Set <paramref name="foreground" /> for a question asked while the game is on screen: the
+	/// dialog then stays above other windows, appears in the task bar, takes focus, and answers
+	/// nothing at all if it is closed without a button being pressed.
+	/// </summary>
+	public static MessageBoxResult Show(Window? owner, string message, string caption = ProtectedBranding.WindowTitle, MessageBoxButton buttons = MessageBoxButton.OK, MessageBoxImage image = MessageBoxImage.None, MessageBoxResult defaultResult = MessageBoxResult.None, bool foreground = false)
+	{
+		if (caption.Equals("FGOAC scooby", StringComparison.Ordinal))
+		{
+			caption = ProtectedBranding.WindowTitle;
+		}
+		else if (caption.StartsWith("FGOAC scooby - ", StringComparison.Ordinal))
+		{
+			caption = ProtectedBranding.WindowTitle + caption.Substring("FGOAC scooby".Length);
+		}
+		if (DialogSink.Take(caption, message))
+		{
+			return Unanswered(buttons, foreground);
+		}
+		if (owner == null)
+		{
+			owner = Application.Current?.Windows.OfType<Window>().FirstOrDefault((Window w) => w.IsActive);
+		}
+		if (owner == null)
+		{
+			owner = Application.Current?.MainWindow;
+		}
+		Window dialog = new Window
+		{
+			Title = caption,
+			Width = 500.0,
+			SizeToContent = SizeToContent.Height,
+			ResizeMode = ResizeMode.NoResize,
+			ShowInTaskbar = (foreground || owner == null || !owner.IsVisible),
+			Topmost = foreground,
+			WindowStartupLocation = ((owner == null || !owner.IsVisible) ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner)
+		};
+		if (owner != null && owner.IsVisible)
+		{
+			dialog.Owner = owner;
+		}
+		WindowTheme.Apply(dialog);
+		StackPanel stackPanel = new StackPanel();
+		string text = image switch
+		{
+			MessageBoxImage.Hand => "Error", 
+			MessageBoxImage.Exclamation => "Warning", 
+			MessageBoxImage.Question => "Confirm", 
+			_ => "Notice", 
+		};
+		Brush titleBrush = (image == MessageBoxImage.Hand) ? Resource<Brush>("DangerBrush") : Resource<Brush>("TextBrush");
+		stackPanel.Children.Add(new TextBlock
+		{
+			Text = text,
+			FontFamily = Resource<FontFamily>("UiFont"),
+			FontSize = 16.0,
+			FontWeight = FontWeights.SemiBold,
+			Foreground = titleBrush,
+			Margin = new Thickness(0.0, 0.0, 0.0, 12.0)
+		});
+		stackPanel.Children.Add(new Border
+		{
+			Height = 1.0,
+			Background = Resource<Brush>("LineBrush"),
+			Margin = new Thickness(0.0, 0.0, 0.0, 16.0)
+		});
+		UIElementCollection children = stackPanel.Children;
+		ScrollViewer scrollViewer = new ScrollViewer();
+		Rect workArea = SystemParameters.WorkArea;
+		scrollViewer.MaxHeight = Math.Max(120.0, workArea.Height - 240.0);
+		scrollViewer.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
+		scrollViewer.HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
+		scrollViewer.Background = Brushes.Transparent;
+		scrollViewer.Content = new TextBlock
+		{
+			Text = message,
+			TextWrapping = TextWrapping.Wrap,
+			LineHeight = 23.0
+		};
+		children.Add(scrollViewer);
+		StackPanel stackPanel2 = new StackPanel
+		{
+			Orientation = Orientation.Horizontal,
+			HorizontalAlignment = HorizontalAlignment.Right,
+			Margin = new Thickness(0.0, 22.0, 0.0, 0.0)
+		};
+		stackPanel.Children.Add(stackPanel2);
+		dialog.Content = new Border
+		{
+			Background = Resource<Brush>("PlateBrush"),
+			BorderBrush = Resource<Brush>("LineBrush"),
+			BorderThickness = new Thickness(1.0),
+			Padding = new Thickness(22.0, 20.0, 22.0, 20.0),
+			Child = stackPanel,
+			Margin = new Thickness(10.0)
+		};
+		MessageBoxResult[] choices = buttons switch
+		{
+			MessageBoxButton.YesNo => new MessageBoxResult[2]
+			{
+				MessageBoxResult.Yes,
+				MessageBoxResult.No
+			}, 
+			MessageBoxButton.YesNoCancel => new MessageBoxResult[3]
+			{
+				MessageBoxResult.Yes,
+				MessageBoxResult.No,
+				MessageBoxResult.Cancel
+			}, 
+			MessageBoxButton.OKCancel => new MessageBoxResult[2]
+			{
+				MessageBoxResult.OK,
+				MessageBoxResult.Cancel
+			}, 
+			_ => new MessageBoxResult[1] { MessageBoxResult.OK }, 
+		};
+		if (!Enumerable.Contains(choices, defaultResult))
+		{
+			defaultResult = choices[0];
+		}
+		MessageBoxResult result = MessageBoxResult.None;
+		bool selected = false;
+		Button initialFocus = null;
+		MessageBoxResult[] array = choices;
+		foreach (MessageBoxResult choice in array)
+		{
+			Button button = new Button();
+			Button button2 = button;
+			button2.Content = choice switch
+			{
+				MessageBoxResult.Yes => "Yes (Y)", 
+				MessageBoxResult.No => "No (N)", 
+				MessageBoxResult.Cancel => "Cancel", 
+				_ => "OK", 
+			};
+			button.MinWidth = 104.0;
+			button.MinHeight = 40.0;
+			if (choice == defaultResult)
+			{
+				button.Style = Resource<Style>("AccentButtonStyle");
+			}
+			button.IsDefault = choice == defaultResult;
+			button.IsCancel = choice == MessageBoxResult.Cancel || buttons == MessageBoxButton.OK;
+			Button button3 = button;
+			button3.Click += delegate
+			{
+				result = choice;
+				selected = true;
+				dialog.Close();
+			};
+			stackPanel2.Children.Add(button3);
+			if (choice == defaultResult)
+			{
+				initialFocus = button3;
+			}
+		}
+		dialog.Closing += delegate
+		{
+			if (!selected)
+			{
+				result = Unanswered(buttons, foreground);
+			}
+		};
+		dialog.Loaded += delegate
+		{
+			initialFocus?.Focus();
+			if (foreground)
+			{
+				dialog.Activate();
+			}
+		};
+		dialog.PreviewKeyDown += delegate(object _, KeyEventArgs e)
+		{
+			MessageBoxResult messageBoxResult = ((e.Key == Key.Y) ? MessageBoxResult.Yes : ((e.Key == Key.N || (e.Key == Key.Escape && buttons == MessageBoxButton.YesNo)) ? MessageBoxResult.No : MessageBoxResult.None));
+			if (messageBoxResult != MessageBoxResult.None && Enumerable.Contains(choices, messageBoxResult))
+			{
+				result = messageBoxResult;
+				selected = true;
+				e.Handled = true;
+				dialog.Close();
+			}
+		};
+		DialogSink.ShowDialog(dialog);
+		return result;
+	}
+
+	/// <summary>The answer of a box closed without a button; a foreground question answers nothing.</summary>
+	private static MessageBoxResult Unanswered(MessageBoxButton buttons, bool foreground)
+	{
+		if (foreground)
+		{
+			return MessageBoxResult.None;
+		}
+		if (buttons == MessageBoxButton.YesNo)
+		{
+			return MessageBoxResult.No;
+		}
+		return (buttons == MessageBoxButton.OK) ? MessageBoxResult.OK : MessageBoxResult.Cancel;
+	}
+}

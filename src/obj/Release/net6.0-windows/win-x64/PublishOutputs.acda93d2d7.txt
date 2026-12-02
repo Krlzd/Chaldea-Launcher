@@ -1,0 +1,3 @@
+C:\Users\Ajax\Downloads\Fate Grand Order Arcade\FGOAC-Krnel\src\bin\Release\net6.0-windows\win-x64\publish\LocalAssets\FGOAC-Arcade.ico
+C:\Users\Ajax\Downloads\Fate Grand Order Arcade\FGOAC-Krnel\src\bin\Release\net6.0-windows\win-x64\publish\FGOAC_Background.mp4
+C:\Users\Ajax\Downloads\Fate Grand Order Arcade\FGOAC-Krnel\src\bin\Release\net6.0-windows\win-x64\publish\FGOLocalPlatform.exe
