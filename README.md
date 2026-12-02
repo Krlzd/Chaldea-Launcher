@@ -1,104 +1,120 @@
-<img width="1917" height="1016" alt="image" src="https://github.com/user-attachments/assets/69c5fdbc-45ad-426d-836c-3192e14cf8b3" />
+<p align="center">
+  <img width="960" alt="F/GO Arcade launcher" src="https://github.com/user-attachments/assets/69c5fdbc-45ad-426d-836c-3192e14cf8b3" />
+</p>
 
-NOT PROVIDING A RELEASE SO BUILD IT FROM SOURCE
+# F/GO Arcade
 
-# Build F/GO Arcade from source
+**A fan-made English launcher and localization project for Fate/Grand Order Arcade.**
 
-This guide covers building the Windows launcher from this repository. Building the launcher does
-not download or include Fate/Grand Order Arcade, its server, or game assets. To run it with the game,
-you need a separate FGO Arcade local platform installation.
+F/GO Arcade provides a Windows launcher and English patch tools for use with an existing FGO Arcade
+local PC platform installation. The launcher helps manage local play, Masters, decks, controls and
+settings. The project does not include the original game or the local platform's game files.
+
+This is an unofficial community project, not an official release of Fate/Grand Order Arcade.
+
+## What the launcher does
+
+| Page | Functionality |
+| --- | --- |
+| **Play** | Shows local server and game status, the selected Master and current deck. Start or stop the game, manage the local server from the hamburger menu, open logs and save a diagnostic report. |
+| **Online** | When offered by the installation, configure a community server, manage its separate account and start an online session. This feature is marked beta in the launcher. |
+| **Cards** | Search and filter the card library, build and edit a deck, manage saved loadouts, share decks with codes, and configure local summon draw rates. |
+| **Accounts** | Create, select, recover and manage local Masters; review account information and summon history; and use the available inventory and account-growth tools. |
+| **Photo Mode** | Adjust the supported in-game camera and character presentation controls, including depth of field, while the game is running. |
+| **Events** | Configure supported event switches for the local server. Available options depend on the installed game and server version. |
+| **Battle Debug** | Access local battle-testing options, including the battle timer control. |
+| **Controls** | Configure keyboard and controller input, on-screen button bindings, cursor behavior and compatible camera controls. |
+| **Settings** | Adjust display, resolution, graphics compatibility, audio, battle effects, PC-play behavior and local server options. Diagnostics and Help explains common game errors. |
+| **About** | View project credits and the disclaimer; the Easter egg appears when it is available for the installation. |
+
+The project also includes English localization and patch tooling for supported local platform
+installations. Localization covers in-game interface and text such as menus, tutorial, story,
+battle screens and help. Some artwork may remain in Japanese because text embedded in images cannot
+be translated like normal game text.
 
 ## Requirements
 
 - Windows 10 or 11, 64-bit.
-- Git, to clone the repository.
-- The .NET 10 SDK. The project targets `net6.0-windows`; the SDK restores the required .NET
-  reference packs and NuGet dependencies during the first build.
-- An internet connection for the initial restore from NuGet.
+- The .NET 10 SDK. The launcher project targets `net6.0-windows`; the SDK restores its reference
+  packs and NuGet dependencies.
+- Internet access for the initial NuGet restore.
+- Git to clone the repository, or download and extract its source archive.
 
-Confirm that the SDK is installed and available in your terminal:
+You do not need a game installation just to compile the launcher. To run or deploy it, you need a
+separate compatible FGO Arcade local platform installation.
+
+Check that the SDK is available:
 
 ```powershell
 dotnet --info
 ```
 
-The output should list a .NET SDK version 10.x. If `dotnet` is not recognized, install the .NET 10
-SDK and reopen your terminal.
+The listed SDK should be version 10.x. If `dotnet` is not recognized, install the .NET 10 SDK and
+open a new terminal.
 
 ## Get the source
 
-Clone this repository, then change into its folder:
+Clone this repository and enter its folder:
 
 ```powershell
 git clone <repository-url> FGOAC-Krnel
 cd FGOAC-Krnel
 ```
 
-Replace `<repository-url>` with the HTTPS or SSH URL of the repository you are using. You can also
-download the repository source as a ZIP and extract it instead.
+Replace `<repository-url>` with the HTTPS or SSH address of the repository you are using.
 
-## Build
+## Build from source
 
-From the repository folder, run:
+Run the compile check from the repository folder:
 
 ```powershell
 .\build.cmd
 ```
 
-This runs a Release configuration compile and restores NuGet dependencies if needed. The first
-build may take longer while packages are downloaded. The compiled launcher assembly is written to:
+This builds the launcher in Release configuration and restores NuGet packages when needed. The
+compiled assembly is written to:
 
 ```text
 src\bin\Release\net6.0-windows\FGOLocalPlatform.dll
 ```
 
-You can run the equivalent .NET command directly:
+The equivalent direct command is:
 
 ```powershell
 dotnet build .\src\FGOLocalPlatform.csproj -c Release
 ```
 
-## Publish a standalone launcher
-
-To create a self-contained, single-file Windows x64 launcher, run:
+To publish a self-contained, single-file Windows x64 launcher:
 
 ```powershell
 .\publish.cmd
 ```
 
-The published launcher is:
+The executable is written to `dist\FGOAC scooby.exe`. The .NET runtime is included, so it does not
+need a separately installed .NET runtime to start. The publish output also includes the project's
+launcher icon and background video assets.
 
-```text
-dist\FGOAC scooby.exe
-```
-
-The publish step may take longer than the compile-only build. It creates the `dist` folder and
-includes the .NET runtime in the executable, so users do not need to install .NET to run the
-published app. If local branding assets are available in `src\LocalAssets`, the script also copies
-them beside the executable.
-
-The build and publish outputs are ignored by Git and should not be committed.
-
-## Run or deploy
-
-The launcher is designed to work with an existing FGO Arcade local platform installation. For a
-local test, place the published launcher beside that installation's `App` and `Server` folders, then
-run it. The launcher may request administrator permission because the game requires it.
-
-To copy the published executable into an existing installation, run:
+`deploy.cmd` copies the published executable into an existing installation. For example:
 
 ```powershell
 .\deploy.cmd "D:\Games\FGOA"
 ```
 
-Replace the example path with the folder containing that installation's `App` folder. Publish
-first; `deploy.cmd` copies the executable from `dist` and does not package or install the game.
+Use the folder that contains the installation's `App` folder. Publish first; deployment copies the
+launcher executable and does not install or package the game.
 
-## Project notes
+Build outputs are written under `src\bin`, `src\obj` and `dist`. This repository currently tracks
+some generated files under `src\obj`, so a build may show generated-file changes in Git status.
+Review those changes carefully and do not commit generated build outputs.
 
-- The WPF launcher project is `src\FGOLocalPlatform.csproj`.
-- The project targets `net6.0-windows` and is built with the .NET 10 SDK.
-- NuGet packages are restored automatically; no game installation is needed just to compile.
-- `build.cmd` compiles the project. `publish.cmd` creates the standalone executable. `deploy.cmd`
-  copies that executable into a game installation.
-- Do not redistribute game files or assets unless you have permission to do so.
+## Credits and ownership
+
+**Cloud23333** created the FGO Arcade local PC platform and port that this project builds on,
+including its local server package and original launcher. F/GO Arcade is a separate community
+launcher and localization project; it does not replace or claim his work.
+
+**SEGA and TYPE-MOON** developed Fate/Grand Order Arcade. The game, characters, original artwork and
+related intellectual property belong to their respective owners. This project is an unofficial fan
+project and is not affiliated with or endorsed by them.
+
+Do not redistribute the game or other third-party assets unless you have permission to do so.
