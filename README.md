@@ -6,7 +6,7 @@ NOT PLANNING ON DISTRIBUTING THIS SO IM NOT MAKING A RELEASE.
 IF YOU SOMEHOW STUMBLED UPON THIS REPOSITORY AND WANT TO TRY IT OUT, BUILD IT FROM SOURCE
 
 
-# F/GO Arcade
+# F/GO Arcade EN Launcher
 
 **A fan-made English launcher and localization project for Fate/Grand Order Arcade.**
 
@@ -101,7 +101,7 @@ launcher icon and background video assets.
 `deploy.cmd` copies the published executable into an existing installation. For example:
 
 ```powershell
-.\deploy.cmd "D:\Games\FGOA"
+.\deploy.cmd "*Insert the path where you installed cloud23333's release*"
 ```
 
 Use the folder that contains the installation's `App` folder. Publish first; deployment copies the
@@ -110,6 +110,7 @@ launcher executable and does not install or package the game.
 Build outputs are written under `src\bin`, `src\obj` and `dist`. This repository currently tracks
 some generated files under `src\obj`, so a build may show generated-file changes in Git status.
 Review those changes carefully and do not commit generated build outputs.
+
 
 ## Credits and ownership
 
