@@ -2,6 +2,10 @@
   <img width="960" alt="F/GO Arcade launcher" src="https://github.com/user-attachments/assets/69c5fdbc-45ad-426d-836c-3192e14cf8b3" />
 </p>
 
+NOT PLANNING ON DISTRIBUTING THIS SO IM NOT MAKING A RELEASE.
+IF YOU SOMEHOW STUMBLED UPON THIS REPOSITORY AND WANT TO TRY IT OUT, BUILD IT FROM SOURCE
+
+
 # F/GO Arcade
 
 **A fan-made English launcher and localization project for Fate/Grand Order Arcade.**
@@ -10,7 +14,7 @@ F/GO Arcade provides a Windows launcher and English patch tools for use with an 
 local PC platform installation. The launcher helps manage local play, Masters, decks, controls and
 settings. The project does not include the original game or the local platform's game files.
 
-This is an unofficial community project, not an official release of Fate/Grand Order Arcade.
+This is an unofficial solo project, not an official release of Fate/Grand Order Arcade.
 
 ## What the launcher does
 
