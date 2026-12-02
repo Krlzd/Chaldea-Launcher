@@ -1,3 +1,6 @@
+<img width="1917" height="1016" alt="image" src="https://github.com/user-attachments/assets/69c5fdbc-45ad-426d-836c-3192e14cf8b3" />
+
+
 # Build F/GO Arcade from source
 
 This guide covers building the Windows launcher from this repository. Building the launcher does
