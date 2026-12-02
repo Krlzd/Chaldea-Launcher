@@ -1,5 +1,6 @@
 <img width="1917" height="1016" alt="image" src="https://github.com/user-attachments/assets/69c5fdbc-45ad-426d-836c-3192e14cf8b3" />
 
+NOT PROVIDING A RELEASE SO BUILD IT FROM SOURCE
 
 # Build F/GO Arcade from source
 
