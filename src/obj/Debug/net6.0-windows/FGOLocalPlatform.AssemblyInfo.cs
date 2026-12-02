@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("F/GO Arcade")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.3.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.3.0+f4433eafe2d9a8d3fc2b6c4261ba22195c93dcef")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.3.0+4a4dc6042b08137b62742f6a9de5fc8720871408")]
 [assembly: System.Reflection.AssemblyProductAttribute("F/GO Arcade")]
 [assembly: System.Reflection.AssemblyTitleAttribute("F/GO Arcade")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.3.0.0")]
