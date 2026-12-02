@@ -16,6 +16,8 @@ settings. The project does not include the original game or the local platform's
 
 This is an unofficial solo project, not an official release of Fate/Grand Order Arcade.
 
+<img width="1917" height="1016" alt="image" src="https://github.com/user-attachments/assets/62cc30b4-1422-47c2-9008-ed55e262a5a3" />
+
 ## What the launcher does
 
 | Page | Functionality |
@@ -117,6 +119,8 @@ Review those changes carefully and do not commit generated build outputs.
 **Cloud23333** created the FGO Arcade local PC platform and port that this project builds on,
 including its local server package and original launcher. F/GO Arcade is a separate community
 launcher and localization project; it does not replace or claim his work.
+
+**scoob** (githubuser420x) - This launcher is just a modified version of his launcher. 
 
 **SEGA and TYPE-MOON** developed Fate/Grand Order Arcade. The game, characters, original artwork and
 related intellectual property belong to their respective owners. This project is an unofficial fan
